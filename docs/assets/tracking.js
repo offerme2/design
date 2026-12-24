@@ -2,7 +2,7 @@
 // GTM dataLayer events for OOH site. No personal or form data is sent.
 (()=>{
  window.dataLayer=window.dataLayer||[];
- const push=(event,params)=>{try{window.dataLayer.push(Object.assign({event},params||{}));}catch(e){}};
+ const push=(event,params)=>{try{window.dataLayer.push(Object.assign({event},params||{}));if(typeof window.gtag==='function')window.gtag('event',event,params||{});}catch(e){}};
  document.addEventListener('change',e=>{
   const t=e.target;
   if(t.matches&&t.matches('input[data-inquiry]'))push(t.checked?'ooh_add_inquiry':'ooh_remove_inquiry',{ooh_id:t.dataset.inquiry});
