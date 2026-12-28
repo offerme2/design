@@ -24,7 +24,7 @@
  // Translate display-only nodes. Stable Chinese keys, filter values, geometry and original names are preserved.
  let observer;
  const renderedText=new WeakMap(),renderedAttributes=new WeakMap();
- const ignored=node=>node.parentElement?.closest('script,style,#languageSwitcher,.original-name');
+ const ignored=node=>node.parentElement?.closest('script,style,#languageSwitcher,.original-name,#zhTip');
  function apply(){
   observer?.disconnect();
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;

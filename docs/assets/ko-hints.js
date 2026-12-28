@@ -1,0 +1,27 @@
+'use strict';
+// Korean mode only: hover/tap a place name to see its Chinese (hanzi) name.
+(()=>{
+ if(!window.oohI18n||window.oohI18n.lang!=='ko')return;
+ const G={"타이베이시": "台北市", "신베이시": "新北市", "타오위안시": "桃園市", "신주시": "新竹市", "타이중시": "台中市", "타이난시": "台南市", "가오슝시": "高雄市", "타이베이": "台北", "가오슝": "高雄", "타이중": "台中", "타이난": "台南", "신주": "新竹", "신이구": "信義區", "다안구": "大安區", "중산구": "中山區", "쑹산구": "松山區", "완화구": "萬華區", "쭤잉구": "左營區", "신뎬구": "新店區", "중정": "中正", "첸진": "前金", "신싱": "新興", "시먼딩": "西門町", "둥취": "東區", "광화 디지털 플라자": "光華商場", "광화 상권": "光華商圈", "화산1914 문화창의원구": "華山1914文化創意產業園區", "펑자 야시장": "逢甲夜市", "펑자 상권": "逢甲商圈", "이중 상권": "一中商圈", "이중 지역": "一中區", "루이펑 야시장": "瑞豐夜市", "루이펑 상권": "瑞豐商圈", "루이펑": "瑞豐", "신쿠장": "新堀江", "싼둬 상권": "三多商圈", "스린 야시장": "士林夜市", "라오허제": "饒河街", "난시 상권": "南西商圈", "친메이 녹원도": "勤美綠園道", "청스광랑": "城市光廊", "아이허": "愛河", "신이 상권": "信義商圈", "쑹가오": "松高", "난양제": "南陽街", "영화거리": "電影街", "타이베이 메인역": "台北車站", "시먼역": "西門站", "시정부역": "市政府站", "중샤오푸싱역": "忠孝復興站", "중샤오둔화역": "忠孝敦化站", "중샤오신성역": "忠孝新生站", "난징푸싱역": "南京復興站", "다안역": "大安站", "중산역": "中山站", "세계무역센터역": "世貿站", "타이베이 아레나역": "小巨蛋站", "가오슝 아레나역": "巨蛋站", "쭤잉역": "左營站", "싼둬상권역": "三多商圈站", "가오슝 메인역": "高雄車站", "타이중역": "台中車站", "중앙공원역": "中央公園站", "구팅역": "古亭站", "시정부 버스터미널": "市府轉運站", "바더로": "八德路", "신성베이로": "新生北路", "스민대로": "市民大道", "쑹장로": "松江路", "난징둥로": "南京東路", "젠궈베이로": "建國北路", "중샤오시로": "忠孝西路", "중샤오둥로": "忠孝東路", "중화로": "中華路", "청두로": "成都路", "한중제": "漢中街", "어메이제": "峨嵋街", "쿤밍제": "昆明街", "우창제": "武昌街", "둔화베이로": "敦化北路", "신이로": "信義路", "지룽로": "基隆路", "푸싱베이로": "復興北路", "푸싱난로": "復興南路", "옌지제": "延吉街", "민취안둥로": "民權東路", "민취안시로": "民權西路", "루스벨트로": "羅斯福路", "푸싱로": "福星路", "펑자로": "逢甲路", "타이완대로": "台灣大道", "중강로": "中港路", "민취안로": "民權路", "궁이로": "公益路", "베이먼로": "北門路", "우푸2로": "五福二路", "우푸3로": "五福三路", "우푸4로": "五福四路", "중산2로": "中山二路", "중산로": "中山路", "싼둬3로": "三多三路", "청궁1로": "成功一路", "신톈로": "新田路", "보아이2로": "博愛二路", "위청로": "裕誠路", "난핑로": "南屏路", "민쭈로": "民族路", "궁위안로": "公園路", "다중로": "大中路", "중화둥로": "中華東路", "둥먼로": "東門路", "중화4로": "中華四路", "원후선": "文湖線", "환상선": "環狀線", "신콩 미츠코시": "新光三越", "유니-유스타일 백화점": "統一時代百貨", "한신 아레나": "漢神巨蛋", "한신 백화점": "漢神百貨", "다위안바이": "大遠百", "원둥 백화점": "遠東百貨", "브리즈": "微風", "밍야오 백화점": "明曜百貨", "퉁링 백화점": "統領百貨", "첸구이 KTV": "錢櫃KTV", "에슬라이트": "誠品", "타이베이 아레나": "台北小巨蛋", "가오슝 아레나": "高雄巨蛋", "타이베이 101": "台北101", "세계무역센터": "世貿中心", "타이루거": "大魯閣", "다퉁 백화점": "大統百貨", "다리 이세탄 백화점": "大立伊勢丹", "중유 백화점": "中友百貨", "딩하오 명품상가": "頂好名店城", "난팡": "南紡", "빅시티": "巨城", "Q스퀘어": "京站", "퉁이 한큐 백화점": "統一阪急", "드림몰": "夢時代", "85 스카이타워": "85大樓", "쭝퉁 극장": "總統戲院", "훙러우 극장": "紅樓劇場", "화산 예술문화센터": "華山藝文中心", "국립 타이베이 과학기술대학교": "台北科技大學", "펑자대학교": "逢甲大學", "국립청궁대학교": "成功大學", "광화고등학교": "光華高中", "다안고공": "大安高工", "신이 플레이스": "信義新天地", "타이난 플레이스": "台南新天地", "타이중대로": "台中大道", "Vieshow": "威秀", "중산베이로": "中山北路", "난징시로": "南京西路", "허핑둥로": "和平東路", "진산난로": "金山南路", "시먼로": "西門路", "바더로 1단": "八德路一段", "바더로 4단": "八德路四段", "중화로 1단": "中華路一段", "중샤오시로 1단": "忠孝西路一段", "난징둥로 3단": "南京東路三段", "신성베이로 1단": "新生北路一段", "신성 고가도로": "新生高架"};
+ const keys=Object.keys(G).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+ const re=new RegExp('(?<![가-힣A-Za-z0-9])('+keys.join('|')+')','g');
+ const skip='svg,script,style,select,option,input,textarea,#languageSwitcher,#zhTip,.zh-hint,header,nav,.original-name';
+ const style=document.createElement('style');
+ style.textContent='.zh-hint{text-decoration:underline dotted rgba(200,220,240,.55);text-underline-offset:3px;cursor:help}#zhTip{position:fixed;z-index:9999;pointer-events:none;background:#f4f8fc;color:#0b1624;font:600 13px/1.3 system-ui,sans-serif;padding:4px 8px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.4);display:none;white-space:nowrap}';
+ document.head.append(style);
+ const tip=document.createElement('div');tip.id='zhTip';document.body.append(tip);
+ function wrap(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const todo=[];let n;
+  while(n=w.nextNode()){const p=n.parentElement;if(!p||p.closest(skip)||/[\u4e00-\u9fff]/.test(n.nodeValue))continue;re.lastIndex=0;if(re.test(n.nodeValue))todo.push(n);}
+  for(const node of todo){const text=node.nodeValue,frag=document.createDocumentFragment();let last=0;re.lastIndex=0;let m;
+   while(m=re.exec(text)){if(m.index>last)frag.append(text.slice(last,m.index));const s=document.createElement('span');s.className='zh-hint';s.dataset.zh=G[m[1]];s.textContent=m[1];frag.append(s);last=m.index+m[1].length;}
+   if(last<text.length)frag.append(text.slice(last));node.replaceWith(frag);}
+ }
+ let busy=false;const obs=new MutationObserver(()=>{if(busy)return;busy=true;obs.disconnect();try{wrap(document.body);}finally{obs.observe(document.body,{subtree:true,childList:true,characterData:true});busy=false;}});
+ const show=el=>{tip.textContent=el.dataset.zh;tip.style.display='block';const r=el.getBoundingClientRect();const tw=tip.offsetWidth;let x=Math.min(Math.max(8,r.left),innerWidth-tw-8);let y=r.top-tip.offsetHeight-6;if(y<4)y=r.bottom+6;tip.style.left=x+'px';tip.style.top=y+'px';};
+ const hide=()=>{tip.style.display='none';};
+ document.addEventListener('mouseover',e=>{const h=e.target.closest&&e.target.closest('.zh-hint');if(h)show(h);else hide();},true);
+ document.addEventListener('touchstart',e=>{const h=e.target.closest&&e.target.closest('.zh-hint');if(h){show(h);clearTimeout(show.t);show.t=setTimeout(hide,2500);}else hide();},{passive:true,capture:true});
+ addEventListener('scroll',hide,true);
+ wrap(document.body);obs.observe(document.body,{subtree:true,childList:true,characterData:true});
+})();
